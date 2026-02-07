@@ -1,0 +1,268 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 20% 98%;
+    --foreground: 30 10% 15%;
+
+    --card: 40 25% 97%;
+    --card-foreground: 30 10% 15%;
+
+    --popover: 40 20% 98%;
+    --popover-foreground: 30 10% 15%;
+
+    --primary: 40 60% 50%;
+    --primary-foreground: 40 20% 98%;
+
+    --secondary: 35 30% 90%;
+    --secondary-foreground: 30 10% 15%;
+
+    --muted: 40 15% 93%;
+    --muted-foreground: 30 8% 45%;
+
+    --accent: 40 70% 45%;
+    --accent-foreground: 40 20% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: 40 60% 50%;
+
+    --radius: 0.25rem;
+
+    /* Custom gold palette */
+    --gold: 40 60% 50%;
+    --gold-light: 40 50% 70%;
+    --gold-dark: 38 65% 38%;
+    --gold-muted: 40 25% 85%;
+    --cream: 40 30% 96%;
+    --warm-white: 40 20% 98%;
+    --charcoal: 30 10% 15%;
+    --warm-gray: 30 8% 45%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 30 10% 8%;
+    --foreground: 40 20% 92%;
+    --card: 30 10% 10%;
+    --card-foreground: 40 20% 92%;
+    --popover: 30 10% 8%;
+    --popover-foreground: 40 20% 92%;
+    --primary: 40 60% 50%;
+    --primary-foreground: 30 10% 8%;
+    --secondary: 30 15% 18%;
+    --secondary-foreground: 40 20% 92%;
+    --muted: 30 10% 18%;
+    --muted-foreground: 40 10% 60%;
+    --accent: 40 70% 45%;
+    --accent-foreground: 30 10% 8%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 30 10% 20%;
+    --input: 30 10% 20%;
+    --ring: 40 60% 50%;
+    --gold: 40 60% 50%;
+    --gold-light: 40 50% 65%;
+    --gold-dark: 38 65% 38%;
+    --gold-muted: 40 15% 25%;
+    --cream: 30 10% 12%;
+    --warm-white: 30 10% 8%;
+    --charcoal: 40 20% 92%;
+    --warm-gray: 40 10% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  /* Gold gradient text */
+  .text-gold-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(40, 60%, 50%) 0%,
+      hsl(45, 70%, 65%) 30%,
+      hsl(40, 80%, 55%) 50%,
+      hsl(35, 60%, 45%) 70%,
+      hsl(40, 60%, 50%) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Gold shimmer animation */
+  .gold-shimmer {
+    background: linear-gradient(
+      110deg,
+      hsl(40, 60%, 50%) 0%,
+      hsl(45, 70%, 70%) 25%,
+      hsl(40, 80%, 55%) 50%,
+      hsl(45, 70%, 70%) 75%,
+      hsl(40, 60%, 50%) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Hover reveal for gallery */
+  .hover-reveal {
+    @apply relative overflow-hidden;
+  }
+
+  .hover-reveal::after {
+    content: '';
+    @apply absolute inset-0 transition-opacity duration-500;
+    background: linear-gradient(
+      to top,
+      hsla(30, 10%, 5%, 0.85) 0%,
+      hsla(30, 10%, 5%, 0.4) 40%,
+      transparent 100%
+    );
+    opacity: 0;
+  }
+
+  .hover-reveal:hover::after {
+    opacity: 1;
+  }
+
+  /* Parallax container */
+  .parallax-container {
+    perspective: 1000px;
+    overflow: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(40, 20%, 95%);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+      to bottom,
+      hsl(40, 60%, 50%),
+      hsl(38, 65%, 38%)
+    );
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+      to bottom,
+      hsl(40, 70%, 55%),
+      hsl(38, 70%, 42%)
+    );
+  }
+
+  /* Elegant divider */
+  .gold-divider {
+    @apply relative;
+  }
+
+  .gold-divider::after {
+    content: '';
+    @apply block mx-auto mt-4;
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(40, 60%, 50%),
+      transparent
+    );
+  }
+
+  /* Floating animation */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  /* Slide up reveal */
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+
+  /* Fade in */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .animate-fade-in-slow {
+    animation: fadeIn 1.2s ease-out forwards;
+  }
+
+  /* Scale hover for cards */
+  .hover-lift {
+    @apply transition-all duration-500;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px -15px hsla(40, 60%, 50%, 0.25);
+  }
+
+  /* Instagram grid hover */
+  .insta-hover {
+    @apply relative overflow-hidden cursor-pointer;
+  }
+
+  .insta-hover img {
+    @apply transition-transform duration-700;
+  }
+
+  .insta-hover:hover img {
+    transform: scale(1.1);
+  }
+}
